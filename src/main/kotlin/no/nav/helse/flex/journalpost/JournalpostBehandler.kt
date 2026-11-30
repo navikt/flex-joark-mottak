@@ -22,6 +22,10 @@ class JournalpostBehandler(
         runCatching {
             var journalpost = hentJournalpost(kafkaEvent.journalpostId)
 
+            if (kafkaEvent.journalpostId == "774786289") {
+                log.info("Hentet journalpost: ${journalpost.journalpostId} med skjema: ${journalpost.brevkode}.")
+            }
+
             if (!SkjemaMetadata.inAutoList(journalpost.tema, journalpost.brevkode)) {
                 throw OpprettManuellOppgaveException()
             }
