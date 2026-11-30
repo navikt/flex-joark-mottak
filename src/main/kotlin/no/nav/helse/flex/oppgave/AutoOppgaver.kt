@@ -33,11 +33,12 @@ class AutoOppgaver(
                 oppgavetype = oppgavetype,
                 frist = frist,
             )
+
         if (!journalpost.journalforendeEnhet.isNullOrBlank()) {
             requestData.tildeltEnhetsnr = journalpost.journalforendeEnhet
         }
 
-        if (journalpost.journalpostId == "755763339") {
+        if (listOf("755763339", "774786289").contains(journalpost.journalpostId)) {
             requestData.tildeltEnhetsnr = null
             log.info("Satt tildeltEnhetsnr til null for journalpostId: ${journalpost.journalpostId}.")
         }
