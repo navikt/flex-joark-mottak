@@ -40,8 +40,10 @@ class OppgaveClient(
 
                     if (oppgaveErrorResponse.isErrorInvalidEnhet()) {
                         log.error(
-                            "Kunne ikke opprette oppgave på grunn av ugyldig enhet på journalpost: ${requestData.journalpostId}.",
-                            oppgaveErrorResponse.feilmelding,
+                            "Kunne ikke opprette oppgave på journalpost: ${requestData.journalpostId} " +
+                                "med tildeltEnhetsnr: ${requestData.tildeltEnhetsnr}. " +
+                                "Prøver igjen uten tildeltEnhetsnr. " +
+                                "Oppgave-feil (${oppgaveErrorResponse.uuid}): ${oppgaveErrorResponse.feilmelding}",
                         )
                         requestData.removeJournalforendeEnhet()
                         return@recover opprettOppgaveKall(requestData)
@@ -130,7 +132,9 @@ data class OppgaveErrorResponse(
                 feilmelding.contains("NAVEnheten '") &&
                 feilmelding.contains("' har status: 'Nedlagt'") ||
                 feilmelding.contains("Enheten med nummeret '") &&
-                feilmelding.contains("' eksisterer ikke")
+                feilmelding.contains("' eksisterer ikke") ||
+                feilmelding.contains("Enheten '") &&
+                feilmelding.contains("' behandler ikke oppgaver")
         )
 
     fun isErrorInvalidOrgNr(): Boolean = (feilmelding.contains("Organisasjonsnummer er ugyldig"))

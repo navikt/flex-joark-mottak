@@ -38,11 +38,6 @@ class AutoOppgaver(
             requestData.tildeltEnhetsnr = journalpost.journalforendeEnhet
         }
 
-        if (listOf("755763339", "774786289").contains(journalpost.journalpostId)) {
-            requestData.tildeltEnhetsnr = null
-            log.info("Satt tildeltEnhetsnr til null for journalpostId: ${journalpost.journalpostId}.")
-        }
-
         oppgaveClient.opprettOppgave(requestData)
         log.info("Opprettet oppgave for journalpost: ${journalpost.journalpostId}.")
 
