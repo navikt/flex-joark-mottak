@@ -69,6 +69,7 @@ query FindJournalpost(${"$"}id: String!) {
     journalpost(journalpostId: ${"$"}id) {
         journalpostId
         journalstatus
+        kanal
         tittel
         journalforendeEnhet
         tema

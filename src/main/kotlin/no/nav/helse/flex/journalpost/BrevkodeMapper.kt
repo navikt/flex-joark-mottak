@@ -18,10 +18,11 @@ class BrevkodeMapper(
                 journalpost.behandlingstema
             }
         val behandlingstype = kodeverkClient.hentKrutkoder().getBehandlingstype(journalpost.tema, journalpost.brevkode)
+        val kanalLogg = journalpost.kanal?.let { " Innsendingskanal: $it." }.orEmpty()
 
         log.info(
             "Mappet journalpost: ${journalpost.journalpostId} med brevkode: ${journalpost.brevkode} " +
-                "tema: ${journalpost.tema} til behandlingstema: $behandlingstema og behandlingstype: $behandlingstype.",
+                "tema: ${journalpost.tema} til behandlingstema: $behandlingstema og behandlingstype: $behandlingstype.$kanalLogg",
         )
         return journalpost.copy(behandlingstema = behandlingstema, behandlingstype = behandlingstype)
     }
