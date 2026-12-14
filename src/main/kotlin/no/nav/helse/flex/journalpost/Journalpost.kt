@@ -1,5 +1,7 @@
 package no.nav.helse.flex.journalpost
 
+import com.fasterxml.jackson.annotation.JsonProperty
+
 data class Journalpost(
     val bruker: Bruker? = null,
     val tittel: String? = null,
@@ -13,6 +15,10 @@ data class Journalpost(
     val avsenderMottaker: AvsenderMottaker? = null,
     val behandlingstema: String? = null,
     val behandlingstype: String? = null,
+    // WRITE_ONLY gjør at Jackson leser kanal fra SAFs JSON, men utelater feltet når Journalpost serialiseres.
+    // DokArkiv bruker samme modell til oppdateringer, så JSON-en som sendes dit, forblir uendret.
+    @get:JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    val kanal: String? = null,
 ) {
     val brevkode: String?
         get() = if (dokumenter.isNotEmpty()) dokumenter[0].brevkode else null
