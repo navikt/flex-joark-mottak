@@ -91,6 +91,29 @@ class OppgaveClientTest : FellesTestOppsett() {
     }
 
     @Test
+    fun `Opprett oppgave uten enhet når enheten ikke lenger er aktiv`() {
+        val request = oppgaveRequest.copy(journalpostId = "10", tildeltEnhetsnr = "2101")
+        oppgaveMockWebserver.enqueue(
+            MockResponse(
+                code = 400,
+                body =
+                    OppgaveErrorResponse(
+                        UUID.randomUUID().toString(),
+                        "Enheten '2101' er ikke lenger aktiv",
+                    ).serialisertTilString(),
+            ),
+        )
+
+        oppgaveClient.opprettOppgave(request)
+
+        val firstRequest = oppgaveMockWebserver.takeRequest(1, TimeUnit.SECONDS)!!
+        objectMapper.readValue<OppgaveRequest>(firstRequest.body!!.toByteArray()).tildeltEnhetsnr shouldBe "2101"
+
+        val retryRequest = oppgaveMockWebserver.takeRequest(1, TimeUnit.SECONDS)!!
+        objectMapper.readValue<OppgaveRequest>(retryRequest.body!!.toByteArray()).tildeltEnhetsnr shouldBe null
+    }
+
+    @Test
     fun `Feil ved nytt forsøk uten enhet kastes videre`() {
         val request = oppgaveRequest.copy(journalpostId = "8", tildeltEnhetsnr = "4448")
         oppgaveMockWebserver.enqueue(
