@@ -134,7 +134,9 @@ data class OppgaveErrorResponse(
                 feilmelding.contains("Enheten med nummeret '") &&
                 feilmelding.contains("' eksisterer ikke") ||
                 feilmelding.contains("Enheten '") &&
-                feilmelding.contains("' behandler ikke oppgaver")
+                feilmelding.contains("' behandler ikke oppgaver") ||
+                feilmelding.contains("Enheten '") &&
+                feilmelding.contains("' er ikke lenger aktiv")
         )
 
     fun isErrorInvalidOrgNr(): Boolean = (feilmelding.contains("Organisasjonsnummer er ugyldig"))
