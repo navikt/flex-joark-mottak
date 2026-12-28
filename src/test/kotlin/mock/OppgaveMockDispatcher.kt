@@ -31,9 +31,12 @@ object OppgaveMockDispatcher : QueueDispatcher() {
         }
 
         when (request.method) {
-            "GET" -> return withContentTypeApplicationJson {
-                MockResponse(body = OppgaveSearchResponse().serialisertTilString())
+            "GET" -> {
+                return withContentTypeApplicationJson {
+                    MockResponse(body = OppgaveSearchResponse().serialisertTilString())
+                }
             }
+
             "POST" -> {
                 oppgaveRequestBodyListe.add(objectMapper.readValue<OppgaveRequest>(request.body!!.toByteArray()))
                 val requestBody = oppgaveRequestBodyListe.last()
@@ -49,10 +52,13 @@ object OppgaveMockDispatcher : QueueDispatcher() {
                     MockResponse(code = 201, body = oppgave.serialisertTilString())
                 }
             }
-            else -> return MockResponse(
-                code = 404,
-                body = "Har ikke implemetert oppgave mock api for metode ${request.method}",
-            )
+
+            else -> {
+                return MockResponse(
+                    code = 404,
+                    body = "Har ikke implemetert oppgave mock api for metode ${request.method}",
+                )
+            }
         }
     }
 }

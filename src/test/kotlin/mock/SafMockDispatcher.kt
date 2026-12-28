@@ -28,25 +28,45 @@ object SafMockDispatcher : QueueDispatcher() {
         val journalpostId = objectMapper.readValue<GraphQLRequest>(request.body!!.toByteArray()).variables["id"]
 
         return when (journalpostId) {
-            DigitalSoknadPerson.JOURNALPOST_ID -> response(DigitalSoknadPerson.journalpost)
+            DigitalSoknadPerson.JOURNALPOST_ID -> {
+                response(DigitalSoknadPerson.journalpost)
+            }
 
-            PapirSoknadPerson.JOURNALPOST_ID -> response(PapirSoknadPerson.journalpost)
+            PapirSoknadPerson.JOURNALPOST_ID -> {
+                response(PapirSoknadPerson.journalpost)
+            }
 
-            InntektsopplysningerPerson.JOURNALPOST_ID -> response(InntektsopplysningerPerson.journalpost)
+            InntektsopplysningerPerson.JOURNALPOST_ID -> {
+                response(InntektsopplysningerPerson.journalpost)
+            }
 
-            KlagePerson.JOURNALPOST_ID -> response(KlagePerson.journalpost)
+            KlagePerson.JOURNALPOST_ID -> {
+                response(KlagePerson.journalpost)
+            }
 
-            UtenlandskPerson.JOURNALPOST_ID -> response(UtenlandskPerson.journalpost)
+            UtenlandskPerson.JOURNALPOST_ID -> {
+                response(UtenlandskPerson.journalpost)
+            }
 
-            BrevløsPerson.JOURNALPOST_ID -> response(BrevløsPerson.journalpost)
+            BrevløsPerson.JOURNALPOST_ID -> {
+                response(BrevløsPerson.journalpost)
+            }
 
-            UkjentBrevkodePerson.JOURNALPOST_ID -> response(UkjentBrevkodePerson.journalpost)
+            UkjentBrevkodePerson.JOURNALPOST_ID -> {
+                response(UkjentBrevkodePerson.journalpost)
+            }
 
-            JournalpostUtenPerson.JOURNALPOST_ID -> response(JournalpostUtenPerson.journalpost)
+            JournalpostUtenPerson.JOURNALPOST_ID -> {
+                response(JournalpostUtenPerson.journalpost)
+            }
 
-            InntektsmeldingPerson.JOURNALPOST_ID -> response(InntektsmeldingPerson.journalpost)
+            InntektsmeldingPerson.JOURNALPOST_ID -> {
+                response(InntektsmeldingPerson.journalpost)
+            }
 
-            PapirSoknadMedOrgNrPerson.JOURNALPOST_ID -> response(PapirSoknadMedOrgNrPerson.journalpost)
+            PapirSoknadMedOrgNrPerson.JOURNALPOST_ID -> {
+                response(PapirSoknadMedOrgNrPerson.journalpost)
+            }
 
             else -> {
                 MockResponse(

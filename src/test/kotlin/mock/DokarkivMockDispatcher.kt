@@ -11,14 +11,16 @@ object DokarkivMockDispatcher : QueueDispatcher() {
         }
 
         return when {
-            request.url.encodedPath.startsWith("/rest/journalpostapi/v1/journalpost/") ->
+            request.url.encodedPath.startsWith("/rest/journalpostapi/v1/journalpost/") -> {
                 MockResponse(code = 200)
+            }
 
-            else ->
+            else -> {
                 MockResponse(
                     code = 404,
                     body = "Har ikke implemetert dokarkiv mock api for ${request.url}",
                 )
+            }
         }
     }
 }

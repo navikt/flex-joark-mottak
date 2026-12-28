@@ -11,7 +11,7 @@ import no.nav.helse.flex.serialisertTilString
 object KodeverkMockDispatcher : Dispatcher() {
     override fun dispatch(request: RecordedRequest): MockResponse =
         when (request.url.encodedPath) {
-            "/api/v1/hierarki/TemaSkjemaGjelder/noder" ->
+            "/api/v1/hierarki/TemaSkjemaGjelder/noder" -> {
                 MockResponse(
                     body =
                         KodeverkBrevkoder(
@@ -138,10 +138,13 @@ object KodeverkMockDispatcher : Dispatcher() {
                                 ),
                         ).serialisertTilString(),
                 )
-            else ->
+            }
+
+            else -> {
                 MockResponse(
                     code = 404,
                     body = "Har ikke implemetert kodeverk mock api for ${request.url}",
                 )
+            }
         }
 }

@@ -103,7 +103,7 @@ class AadRestTemplateConfig {
         ClientHttpRequestInterceptor { request: HttpRequest, body: ByteArray, execution: ClientHttpRequestExecution ->
             val response = oAuth2AccessTokenService.getAccessToken(clientProperties)
             response.access_token?.let { request.headers.setBearerAuth(it) }
-            runCatching { request.headers.set("X-Correlation-ID", MDC.get(CORRELATION_ID)!!) }
+            val _ = runCatching { request.headers.set("X-Correlation-ID", MDC.get(CORRELATION_ID)!!) }
             execution.execute(request, body)
         }
 }
