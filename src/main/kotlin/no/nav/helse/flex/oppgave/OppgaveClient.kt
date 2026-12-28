@@ -126,18 +126,11 @@ data class OppgaveErrorResponse(
     val feilmelding: String,
 ) {
     fun isErrorInvalidEnhet(): Boolean =
-        (
-            feilmelding.contains("NAVEnheten '") &&
-                feilmelding.contains("' er av typen oppgavebehandler") ||
-                feilmelding.contains("NAVEnheten '") &&
-                feilmelding.contains("' har status: 'Nedlagt'") ||
-                feilmelding.contains("Enheten med nummeret '") &&
-                feilmelding.contains("' eksisterer ikke") ||
-                feilmelding.contains("Enheten '") &&
-                feilmelding.contains("' behandler ikke oppgaver") ||
-                feilmelding.contains("Enheten '") &&
-                feilmelding.contains("' er ikke lenger aktiv")
-        )
+        (feilmelding.contains("NAVEnheten '") && feilmelding.contains("' er av typen oppgavebehandler")) ||
+            (feilmelding.contains("NAVEnheten '") && feilmelding.contains("' har status: 'Nedlagt'")) ||
+            (feilmelding.contains("Enheten med nummeret '") && feilmelding.contains("' eksisterer ikke")) ||
+            (feilmelding.contains("Enheten '") && feilmelding.contains("' behandler ikke oppgaver")) ||
+            (feilmelding.contains("Enheten '") && feilmelding.contains("' er ikke lenger aktiv"))
 
     fun isErrorInvalidOrgNr(): Boolean = (feilmelding.contains("Organisasjonsnummer er ugyldig"))
 }
